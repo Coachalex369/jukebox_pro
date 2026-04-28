@@ -1,8 +1,10 @@
-import { loadEnvFile } from "node:process";
 import { defineConfig } from "vitest/config";
+import dotenv from "dotenv";
 
-export default defineConfig(() => ({
+dotenv.config(); // <-- THIS is the missing piece
+
+export default defineConfig({
   test: {
-    env: loadEnvFile(),
+    environment: "node",
   },
-}));
+});
